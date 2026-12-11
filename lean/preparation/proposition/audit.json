@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Seven is the first eligible order. Five is included in Morgan's original question and is reported realized by the 2026 paper. Five and all even orders are excluded by the registered guard.",
+      "clause": "odd-orders",
+      "conclusion": "Every admissible order must be realized by a finite simple graph as specified. The target asserts the affirmative proposition. A single admissible order with no such graph would refute it.",
+      "definitions": "Odd n is the usual natural number parity predicate. Every integer strictly greater than five is represented by a natural number.",
+      "dependencies": "The natural number order and Mathlib’s oddness predicate express the numerical range printed in the cited restatement.",
+      "hypotheses": "The implications restrict the claim to odd orders and express the strict lower bound as five less than the order.",
+      "nonvacuity": "Seven meets both guards, so the universal statement demands its realization as well as one for each later odd order.",
+      "quantifiers": "The order is universally quantified before choosing the graph and polynomial, so each eligible order may use a different witness.",
+      "scope_and_credit": "Morgan 2012 page 295 Problem 2 has odd orders at least five. The 2026 paper page 6 explicitly records the remaining odd orders greater than five after reporting Gilmore's order-five realization. Page 17 names seven as a case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex count can be zero. The empty graph has constant chromatic polynomial one and a trivial Galois group, so it cannot witness an eligible order.",
+      "clause": "finite-graph",
+      "conclusion": "The witness is a finite simple graph, and the next clause characterizes its chromatic polynomial by positive coloring counts.",
+      "definitions": "A finite vertex set admits enumeration by the indices below its cardinality. Reindexing preserves adjacency and every proper-coloring count.",
+      "dependencies": "Mathlib supplies the finite index type and simple graph. Proposition 3.1 establishes equivalence with connected realizations through vertex gluing.",
+      "hypotheses": "The finite index type gives finiteness. SimpleGraph supplies symmetric, irreflexive adjacency.",
+      "nonvacuity": "Every finite simple graph can be relabeled by the chosen finite index type. Reindexing both vertices and colors preserves the positive evaluation identity.",
+      "quantifiers": "For each order the existential quantifier chooses a vertex count, a graph on that finite vertex set, and an integer polynomial.",
+      "scope_and_credit": "Section 3 on page 6 defines the chromatic polynomial for finite simple graphs. Cosme-Álvarez and Zenteno prove the connected equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero colors are outside the guard. With one color a graph with an edge has zero proper colorings, while an edgeless graph has one.",
+      "clause": "chromatic-count",
+      "conclusion": "The identity characterizes the entire integer chromatic polynomial. Two integer polynomials that agree at all positive integers are equal by the root bound for their difference.",
+      "definitions": "Adding one to a finite color index gives the labels from one to the color count. The subtype contains the proper colorings and its cardinality is cast to the integers.",
+      "dependencies": "Mathlib supplies integer polynomial evaluation and type cardinality. Uniqueness follows from the root bound over an integral domain.",
+      "hypotheses": "The count applies at each positive integer evaluation point. An edge forces its endpoints to have different colors. Nonadjacent vertices may share a color.",
+      "nonvacuity": "Each finite vertex set and finite palette give a finite set of colorings. The infinitely many evaluation points determine the polynomial.",
+      "quantifiers": "The identity holds at every strictly positive integer color count. Properness tests every pair of vertices joined by an edge.",
+      "scope_and_credit": "The opening of section 3 on page 6 characterizes the polynomial by proper vertex colorings and credits Birkhoff and Whitney.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots and rational linear factors are compatible with taking a splitting field of the entire polynomial. The source allows reducible polynomials.",
+      "clause": "rational-splitting-field",
+      "conclusion": "The group tested for cyclicity and the required order is the splitting-field Galois group of the full chromatic polynomial over the rationals.",
+      "definitions": "After mapping integer coefficients to the rationals, Polynomial.Gal takes the automorphisms over the base field of the rational polynomial’s splitting field.",
+      "dependencies": "Mathlib’s coefficient map and splitting-field Galois group encode the field construction in the algebraic preliminaries.",
+      "hypotheses": "The coefficient map fixes the base to the rationals. The coloring identity singles out the polynomial whose coefficients are mapped.",
+      "nonvacuity": "The Galois group is defined for each chromatic polynomial and its order is a separate constraint on the graph witness.",
+      "quantifiers": "The group comes from the same polynomial that gives the proper-coloring counts for the chosen graph.",
+      "scope_and_credit": "Section 2 on page 3 defines the rational splitting field and its automorphisms. Section 3.1 uses that group for chromatic realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group has order one. Order three was realized in Morgan's paper. Order five lies within her original Problem 2 and is reported as realized in the 2026 paper. Order seven is eligible for the registered target.",
+      "clause": "cyclic-order",
+      "conclusion": "The two conjuncts give a cyclic group of the desired order, equivalent to the isomorphism in the frozen question.",
+      "definitions": "Cyclicity and positive finite cardinality determine a cyclic group up to isomorphism. The cyclic group in the manuscript is the additive quotient of the integers by the multiples of the specified order.",
+      "dependencies": "The correspondence uses the classification of finite cyclic groups by order, expressed with Mathlib’s cyclicity and natural cardinality.",
+      "hypotheses": "The order is strictly positive. The natural cardinality equality forces a finite group of precisely that order.",
+      "nonvacuity": "The splitting field of a polynomial over the rationals has finite degree, so its automorphism group is finite. The required cardinality is positive and at least seven.",
+      "quantifiers": "The group conditions apply conjunctively to the graph witness chosen for each admissible order.",
+      "scope_and_credit": "Kerri Morgan posed the original odd cyclic question in 2012. The 2026 paper credits Morgan for order three, reports Gilmore's realization of order five and explicitly records the residual range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce3fa43e03dc1b46d81e86e066b65099e9655aea88f29c0cdc26423ea4d79458",
+  "repository": "lean4human/L4H-20261211-024852-DDF5-MorganOddCyclicChromaticGaloisGroups",
+  "reviewer_operation": "site-review-a-2XJF7kssES4Sr-RYMri1NOJjf68wscSZfLoJ8iiLw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Kerri Morgan’s 2012 journal article, Section 6, page 295, Problem 2, asks about odd orders at least five. Section 3.1, page 6, of Cosme-Álvarez and Zenteno’s 2026 paper reports Gilmore’s realization of order five and explicitly records the remaining odd orders strictly greater than five as open. The paragraph after Table 1 on page 17 identifies order seven as a case of this same question. The original range consists of order five together with the remaining range. Given the reported realization the remaining question is equivalent to the original one. The five anchors cover the universal order guard, the dependent existential graph and polynomial, the coloring identity at every positive integer, the rational splitting field and the required cyclic group of that exact order. The 2026 paper defines proper colorings and the chromatic polynomial on page 6 and the rational splitting field on page 3. Its Proposition 3.1 proves the optional connected formulation by gluing connected components at vertices, removing only rational linear factors. The cited reference number for Gilmore is inconsistent with the bibliography on page 18, so credit for order five is stated as reported by the 2026 paper.",
+  "source_digest": "11b666b5c4eaab96b1520bf65ae52fc25abd5499da84205ed8edadbc444a288f",
+  "target_id": "proposition"
+}
