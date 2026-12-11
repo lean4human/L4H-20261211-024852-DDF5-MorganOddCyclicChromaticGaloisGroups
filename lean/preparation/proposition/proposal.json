@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd integer $n>5$, does there exist a finite simple graph $G$",
+      "id": "odd-orders",
+      "lean_fragment": "∀ n : ℕ, Odd n → 5 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a finite simple graph $G$ whose chromatic polynomial $P_G(X)$",
+      "id": "finite-graph",
+      "lean_fragment": "∃ (vertexCount : ℕ) (G : SimpleGraph (Fin vertexCount)) (p : Polynomial ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chromatic polynomial $P_G(X)\\in\\mathbb{Z}[X]$ is characterized by the requirement that for every positive integer $q$, the value $P_G(q)$ counts the maps $V(G)\\to\\{1,\\ldots,q\\}$ assigning distinct colors to adjacent vertices.",
+      "id": "chromatic-count",
+      "lean_fragment": "      (∀ q : ℕ, 0 < q →\n        p.eval (q : ℤ) =\n          (Nat.card {color : Fin vertexCount → Fin q //\n            ∀ i j : Fin vertexCount, G.Adj i j → color i ≠ color j} : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Galois group is the automorphism group over $\\mathbb{Q}$ of the splitting field of $P_G(X)$.",
+      "id": "rational-splitting-field",
+      "lean_fragment": "      let pRat := p.map (algebraMap ℤ ℚ)\n      (∀ q : ℕ, 0 < q →\n        p.eval (q : ℤ) =\n          (Nat.card {color : Fin vertexCount → Fin q //\n            ∀ i j : Fin vertexCount, G.Adj i j → color i ≠ color j} : ℤ)) ∧\n      IsCyclic pRat.Gal ∧ Nat.card pRat.Gal = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has Galois group over $\\mathbb{Q}$ isomorphic to $\\mathbb{Z}/n\\mathbb{Z}$?",
+      "id": "cyclic-order",
+      "lean_fragment": "IsCyclic pRat.Gal ∧ Nat.card pRat.Gal = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-875a70ac73a015bf9245dc52ada5114547cc2228",
+  "reading": {
+    "en": {
+      "contribution": "For each odd order greater than five the formal proposition asks for a finite simple graph, possibly different at each order. The polynomial is determined by all its positive proper-coloring counts. The proposition requires its splitting field over the rationals to have a cyclic automorphism group of that exact order.",
+      "credit": "Kerri Morgan posed Problem 2 in 2012 for odd orders at least five. The 2026 paper of José Luis Cosme-Álvarez and Adrián Zenteno reports Gilmore's order-five chromatic realization and records the remaining odd orders greater than five. Cosme-Álvarez and Zenteno prove the equivalence with connected realizations in Proposition 3.1. The order-five result is credited here as reported in that paper.",
+      "motivation": "Chromatic polynomials count proper vertex colorings. The question asks which finite cyclic groups of odd order can arise from those polynomials. The 2026 account identifies the orders greater than five as the remaining range of Morgan’s question.",
+      "statement": "For every odd integer $n>5$, does there exist a finite simple graph $G$ whose chromatic polynomial $P_G(X)$ has Galois group over $\\mathbb{Q}$ isomorphic to $\\mathbb{Z}/n\\mathbb{Z}$?",
+      "title": "Morgan’s odd cyclic Galois group question for chromatic polynomials"
+    },
+    "zh": {
+      "contribution": "对每个大于五的奇数阶，形式化命题各要求一个有限简单图。通过每个正整数颜色数的正常着色计数确定整个色多项式，并要求其在有理数域上的分裂域自同构群为指定阶的循环群。",
+      "credit": "Kerri Morgan 于二〇一二年在第 295 页问题二提出大于或等于五的奇数阶循环群实现问题。二〇二六年科斯梅－阿尔瓦雷斯与森特诺的论文报告 Gilmore 已实现五阶，并明确记载大于五的剩余奇数阶。他们在命题三点一证明连通实现的等价性。",
+      "motivation": "色多项式记录正常顶点着色计数。Morgan 的问题问奇数阶循环群能否由这种多项式实现。二〇二六年论文把大于五的奇数阶记为尚待回答的范围。",
+      "statement": "对每个大于五的奇整数 $n$，是否都存在一个有限简单图 $G$，使其色多项式 $P_G(X)$ 在 $\\mathbb{Q}$ 上的伽罗瓦群同构于 $\\mathbb{Z}/n\\mathbb{Z}$？",
+      "title": "Morgan 关于色多项式的奇数阶循环伽罗瓦群问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024852-DDF5-MorganOddCyclicChromaticGaloisGroups",
+  "review_scope": {
+    "boundary_cases": "Seven is the smallest eligible order. Five and all even orders are outside the guard. Color counts start at one. The empty graph has constant chromatic polynomial one and a trivial Galois group.",
+    "correspondence": {
+      "conclusion": "For each admissible order there exists a finite simple graph whose entire chromatic polynomial has a rational splitting-field Galois group that is cyclic and has precisely that order.",
+      "correspondence": "A finite index type enumerates the vertices and a second finite index type enumerates the colors. The count identity defines the chromatic polynomial. Cyclicity with the specified finite cardinality determines the group up to isomorphism.",
+      "definitions": "The finite simple graph has a finite vertex index set. Its integer chromatic polynomial evaluates to the number of proper colorings at each positive color count. The splitting field is taken after mapping all coefficients to the rationals.",
+      "hypotheses": "The outer guard requires an odd order strictly greater than five. Positivity of the color count occurs inside the polynomial characterization, where properness requires unequal colors at the endpoints of every edge.",
+      "reviewer": "site-review-a-2XJF7kssES4Sr-RYMri1NOJjf68wscSZfLoJ8iiLw",
+      "scope": "The registered scope is the remaining range explicitly recorded in the 2026 paper within Morgan's 2012 Problem 2. It omits the order-five case reported as realized in 2026. The two universal questions are equivalent given that realization, while their literal quantified ranges differ. Proposition 3.1 makes the connected formulation equivalent.",
+      "source_statement": "Morgan's 2012 Problem 2 appears in Section 6, page 295 (PDF page 15), and asks about odd orders at least five. Section 3.1, page 6, of Cosme-Álvarez and Zenteno reports an order-five realization by Gilmore and explicitly states the remaining odd orders greater than five. Page 17 names order seven as a case."
+    },
+    "dependencies": "The target imports Mathlib for finite graphs, polynomials, splitting-field automorphisms and cyclicity. Proposition 3.1 in the 2026 paper supplies the optional connected reformulation.",
+    "domains": "The orders are positive odd integers. Natural numbers under the same guard preserve the specified range. The polynomial has integer coefficients and the splitting field and its automorphisms are taken over the rationals.",
+    "nonvacuity": "Seven satisfies the guard. The witness must satisfy the coloring identity at every positive integer and realize the required group. A proof of nonexistence at one admissible order would disprove the proposition.",
+    "preparer": "site-publication-875a70ac73a015bf9245dc52ada5114547cc2228",
+    "reviewer": "site-review-a-2XJF7kssES4Sr-RYMri1NOJjf68wscSZfLoJ8iiLw",
+    "source_sha256": "11b666b5c4eaab96b1520bf65ae52fc25abd5499da84205ed8edadbc444a288f",
+    "target_digest": "199f8b19e3b6c631f1af46d270e7aed14943158657b80d691e854034fbe40b74"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kerri Morgan"
+    ],
+    "locator": "Kerri Morgan (2012), Section 6, page 295, Problem 2 (odd orders at least five). The registered remaining range is stated in Cosme-Álvarez and Zenteno (2026), Section 3.1, page 6, and Section 6, after Table 1, page 17 (odd orders greater than five).",
+    "path": "README.md",
+    "prior_credit": "Kerri Morgan posed Problem 2 in 2012 for odd orders at least five. The 2026 paper of José Luis Cosme-Álvarez and Adrián Zenteno reports Gilmore's order-five chromatic realization and records the remaining odd orders greater than five. Cosme-Álvarez and Zenteno prove the equivalence with connected realizations in Proposition 3.1. The order-five result is credited here as reported in that paper.",
+    "revision": "875a70ac73a015bf9245dc52ada5114547cc2228",
+    "sha256": "11b666b5c4eaab96b1520bf65ae52fc25abd5499da84205ed8edadbc444a288f"
+  },
+  "source_digest": "11b666b5c4eaab96b1520bf65ae52fc25abd5499da84205ed8edadbc444a288f",
+  "sources": {
+    "README.md": {
+      "sha256": "11b666b5c4eaab96b1520bf65ae52fc25abd5499da84205ed8edadbc444a288f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd n → 5 < n →\n    ∃ (vertexCount : ℕ) (G : SimpleGraph (Fin vertexCount)) (p : Polynomial ℤ),\n      let pRat := p.map (algebraMap ℤ ℚ)\n      (∀ q : ℕ, 0 < q →\n        p.eval (q : ℤ) =\n          (Nat.card {color : Fin vertexCount → Fin q //\n            ∀ i j : Fin vertexCount, G.Adj i j → color i ≠ color j} : ℤ)) ∧\n      IsCyclic pRat.Gal ∧ Nat.card pRat.Gal = n\n",
+    "state": "preparing",
+    "target_digest": "199f8b19e3b6c631f1af46d270e7aed14943158657b80d691e854034fbe40b74"
+  },
+  "target_id": "proposition"
+}
