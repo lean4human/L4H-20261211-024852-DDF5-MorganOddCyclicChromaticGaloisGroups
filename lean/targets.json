@@ -24,6 +24,30 @@
           "value": "当多项式须计数有限图的正常着色时，这道题问大于五的奇数阶循环群能否全部作为分裂域的伽罗瓦群出现。"
         }
       },
+      "review": {
+        "boundary_cases": "Seven is the smallest eligible order. Five and all even orders are outside the guard. Color counts start at one. The empty graph has constant chromatic polynomial one and a trivial Galois group.",
+        "correspondence": {
+          "conclusion": "For each admissible order there exists a finite simple graph whose entire chromatic polynomial has a rational splitting-field Galois group that is cyclic and has precisely that order.",
+          "correspondence": "A finite index type enumerates the vertices and a second finite index type enumerates the colors. The count identity defines the chromatic polynomial. Cyclicity with the specified finite cardinality determines the group up to isomorphism.",
+          "definitions": "The finite simple graph has a finite vertex index set. Its integer chromatic polynomial evaluates to the number of proper colorings at each positive color count. The splitting field is taken after mapping all coefficients to the rationals.",
+          "hypotheses": "The outer guard requires an odd order strictly greater than five. Positivity of the color count occurs inside the polynomial characterization, where properness requires unequal colors at the endpoints of every edge.",
+          "reviewer": "site-review-a-2XJF7kssES4Sr-RYMri1NOJjf68wscSZfLoJ8iiLw",
+          "scope": "The registered scope is the remaining range explicitly recorded in the 2026 paper within Morgan's 2012 Problem 2. It omits the order-five case reported as realized in 2026. The two universal questions are equivalent given that realization, while their literal quantified ranges differ. Proposition 3.1 makes the connected formulation equivalent.",
+          "source_statement": "Morgan's 2012 Problem 2 appears in Section 6, page 295 (PDF page 15), and asks about odd orders at least five. Section 3.1, page 6, of Cosme-Álvarez and Zenteno reports an order-five realization by Gilmore and explicitly states the remaining odd orders greater than five. Page 17 names order seven as a case."
+        },
+        "dependencies": "The target imports Mathlib for finite graphs, polynomials, splitting-field automorphisms and cyclicity. Proposition 3.1 in the 2026 paper supplies the optional connected reformulation.",
+        "domains": "The orders are positive odd integers. Natural numbers under the same guard preserve the specified range. The polynomial has integer coefficients and the splitting field and its automorphisms are taken over the rationals.",
+        "evidence": {
+          "audit_sha256": "18438fc3bf3115d83c23de22c88e04cd214ad66d24426f2f55381f6f433b410e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce3fa43e03dc1b46d81e86e066b65099e9655aea88f29c0cdc26423ea4d79458"
+        },
+        "nonvacuity": "Seven satisfies the guard. The witness must satisfy the coloring identity at every positive integer and realize the required group. A proof of nonexistence at one admissible order would disprove the proposition.",
+        "preparer": "site-publication-875a70ac73a015bf9245dc52ada5114547cc2228",
+        "reviewer": "site-review-a-2XJF7kssES4Sr-RYMri1NOJjf68wscSZfLoJ8iiLw",
+        "source_sha256": "11b666b5c4eaab96b1520bf65ae52fc25abd5499da84205ed8edadbc444a288f",
+        "target_digest": "199f8b19e3b6c631f1af46d270e7aed14943158657b80d691e854034fbe40b74"
+      },
       "source": {
         "authors": [
           "Kerri Morgan"
@@ -34,7 +58,7 @@
         "revision": "875a70ac73a015bf9245dc52ada5114547cc2228",
         "sha256": "11b666b5c4eaab96b1520bf65ae52fc25abd5499da84205ed8edadbc444a288f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "199f8b19e3b6c631f1af46d270e7aed14943158657b80d691e854034fbe40b74"
     }
   }
