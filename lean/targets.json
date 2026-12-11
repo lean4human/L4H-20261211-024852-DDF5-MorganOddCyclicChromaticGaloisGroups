@@ -26,13 +26,13 @@
       },
       "source": {
         "authors": [
-          "K. Morgan"
+          "Kerri Morgan"
         ],
-        "locator": "Morgan, Problem 2, as cited by Cosme-Álvarez and Zenteno in Section 3.1 on page 6 and after Table 1 in Section 6 on page 17, reference 16 on page 18.",
+        "locator": "Kerri Morgan (2012), Section 6, page 295, Problem 2 (odd orders at least five). The registered remaining range is stated in Cosme-Álvarez and Zenteno (2026), Section 3.1, page 6, and Section 6, after Table 1, page 17 (odd orders greater than five).",
         "path": "README.md",
-        "prior_credit": "K. Morgan posed Problem 2 in 2012. José Luis Cosme-Álvarez and Adrián Zenteno recorded the remaining odd orders in 2026 and proved the equivalence with connected realizations in Proposition 3.1.",
-        "revision": "61dce74215f3eed889913bb39c00e1a3ab4f6310",
-        "sha256": "24668f79ca32686a27619296dce36b14d6b0990ceee958ea7f32aa0d4daef3b2"
+        "prior_credit": "Kerri Morgan posed Problem 2 in 2012 for odd orders at least five. The 2026 paper of José Luis Cosme-Álvarez and Adrián Zenteno reports Gilmore's order-five chromatic realization and records the remaining odd orders greater than five. Cosme-Álvarez and Zenteno prove the equivalence with connected realizations in Proposition 3.1. The order-five result is credited here as reported in that paper.",
+        "revision": "875a70ac73a015bf9245dc52ada5114547cc2228",
+        "sha256": "11b666b5c4eaab96b1520bf65ae52fc25abd5499da84205ed8edadbc444a288f"
       },
       "state": "preparing",
       "target_digest": "199f8b19e3b6c631f1af46d270e7aed14943158657b80d691e854034fbe40b74"
