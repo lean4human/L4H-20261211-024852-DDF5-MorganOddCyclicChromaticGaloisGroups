@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024852-DDF5-MorganOddCyclicChromaticGaloisGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd integer $n>5$, does there exist a finite simple graph $G$ whose chromatic polynomial $P_G(X)$ has Galois group over $\\mathbb{Q}$ isomorphic to $\\mathbb{Z}/n\\mathbb{Z}$?",
+          "title": "Morgan’s odd cyclic Galois group question for chromatic polynomials",
+          "value": "The question asks whether every cyclic group of odd order greater than five can occur as the Galois group of a splitting field when the polynomial must count proper colorings of a finite graph."
+        },
+        "zh": {
+          "statement": "对每个大于五的奇整数 $n$，是否都存在一个有限简单图 $G$，使其色多项式 $P_G(X)$ 在 $\\mathbb{Q}$ 上的伽罗瓦群同构于 $\\mathbb{Z}/n\\mathbb{Z}$？",
+          "title": "Morgan 关于色多项式的奇数阶循环伽罗瓦群问题",
+          "value": "当多项式须计数有限图的正常着色时，这道题问大于五的奇数阶循环群能否全部作为分裂域的伽罗瓦群出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Morgan"
+        ],
+        "locator": "Morgan, Problem 2, as cited by Cosme-Álvarez and Zenteno in Section 3.1 on page 6 and after Table 1 in Section 6 on page 17, reference 16 on page 18.",
+        "path": "README.md",
+        "prior_credit": "K. Morgan posed Problem 2 in 2012. José Luis Cosme-Álvarez and Adrián Zenteno recorded the remaining odd orders in 2026 and proved the equivalence with connected realizations in Proposition 3.1.",
+        "revision": "61dce74215f3eed889913bb39c00e1a3ab4f6310",
+        "sha256": "24668f79ca32686a27619296dce36b14d6b0990ceee958ea7f32aa0d4daef3b2"
+      },
+      "state": "preparing",
+      "target_digest": "199f8b19e3b6c631f1af46d270e7aed14943158657b80d691e854034fbe40b74"
+    }
+  }
 }
